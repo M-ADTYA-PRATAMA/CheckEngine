@@ -3,12 +3,11 @@ nixPkgs = ['...', 'nodejs-18_x']
 
 [phases.build]
 cmds = [
+    'rm -rf public/build',
     'composer install --ignore-platform-reqs --no-dev',
     'npm ci || npm install',
     'npm run build',
-    'php artisan config:clear',
-    'php artisan route:clear',
-    'php artisan view:clear'
+    'php artisan optimize:clear'
 ]
 
 [start]
